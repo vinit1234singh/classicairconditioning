@@ -1,0 +1,68 @@
+<section class="services">
+  <div class="container">
+    <h2 class="title fancy-title">
+  Our AC Services
+</h2>
+<p class="subtitle">
+  Cooling Solutions You Can Trust
+</p>
+
+    <div class="service-grid">
+
+      <div class="card">
+        <i class="fas fa-snowflake"></i>
+        <h3>AC Installation</h3>
+        <p>Expert installation for all types of air conditioners.</p>
+        <button class="book-btn" [routerLink]="['/booking']" [queryParams]="{service: 'AC Installation'}">
+          Book Appointment
+        </button>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-tools"></i>
+        <h3>AC Repair</h3>
+        <p>Fast and reliable repair services.</p>
+        <button class="book-btn" [routerLink]="['/booking']" [queryParams]="{service: 'AC Repair'}">
+          Book Appointment
+        </button>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-wind"></i>
+        <h3>AC Service</h3>
+        <p>Regular servicing for better performance.</p>
+        <button class="book-btn" [routerLink]="['/booking']" [queryParams]="{service: 'AC Service'}">
+          Book Appointment
+        </button>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-gas-pump"></i>
+        <h3>Gas Filling</h3>
+        <p>Quick gas refill service.</p>
+        <button class="book-btn" [routerLink]="['/appointment']" [queryParams]="{service: 'Gas Filling'}">
+          Book Appointment
+        </button>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-cogs"></i>
+        <h3>Maintenance</h3>
+        <p>Annual maintenance contracts.</p>
+        <button class="book-btn" [routerLink]="['/appointment']" [queryParams]="{service: 'Maintenance'}">
+          Book Appointment
+        </button>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-headset"></i>
+        <h3>24/7 Support</h3>
+        <p>Always available for emergency service.</p>
+        <button class="book-btn" [routerLink]="['/appointment']" [queryParams]="{service: 'Support'}">
+          Book Appointment
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>

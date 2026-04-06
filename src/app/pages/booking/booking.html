@@ -1,0 +1,93 @@
+<section class="booking-section">
+
+  <div class="booking-container">
+    <h2>Book Your AC Service</h2>
+    <p class="subtitle">Fast & Reliable Service at Your Doorstep</p>
+
+    <form #bookingForm="ngForm" (ngSubmit)="submitForm(bookingForm)">
+
+      <!-- NAME + PHONE -->
+      <div class="form-row">
+
+        <div class="form-group">
+          <input type="text" name="name" [(ngModel)]="form.name" #name="ngModel" placeholder="Full Name" required>
+          <div class="error" *ngIf="name.invalid && name.touched">Name is required</div>
+        </div>
+
+        <div class="form-group">
+          <input type="tel" name="phone" [(ngModel)]="form.phone" #phone="ngModel"
+                 pattern="[0-9]{10}" placeholder="Phone Number" required>
+          <div class="error" *ngIf="phone.invalid && phone.touched">Enter valid 10-digit number</div>
+        </div>
+
+      </div>
+
+      <!-- EMAIL + SERVICE -->
+      <div class="form-row">
+
+        <div class="form-group">
+          <input type="email" name="email" [(ngModel)]="form.email" #email="ngModel" placeholder="Email" required>
+          <div class="error" *ngIf="email.invalid && email.touched">Enter valid email</div>
+        </div>
+
+        <div class="form-group">
+          <select name="service" [(ngModel)]="form.service" #service="ngModel" required>
+            <option value="">Select Service</option>
+            <option>AC Repair</option>
+            <option>AC Installation</option>
+            <option>Gas Refilling</option>
+            <option>Maintenance</option>
+          </select>
+          <div class="error" *ngIf="service.invalid && service.touched">Select service</div>
+        </div>
+
+      </div>
+
+      <!-- DATE + TIME -->
+      <div class="form-row">
+
+        <div class="form-group">
+          <input type="date" name="date" [(ngModel)]="form.date" #date="ngModel" [min]="today" required>
+          <div class="error" *ngIf="date.invalid && date.touched">Select valid date</div>
+        </div>
+
+        <div class="form-group">
+          <input type="time" name="time" [(ngModel)]="form.time" #time="ngModel" required>
+          <div class="error" *ngIf="time.invalid && time.touched">Select time</div>
+        </div>
+
+      </div>
+
+      <!-- ADDRESS -->
+      <div class="form-group">
+        <textarea name="address" [(ngModel)]="form.address" #address="ngModel"
+                  placeholder="Full Address" required></textarea>
+        <div class="error" *ngIf="address.invalid && address.touched">Address required</div>
+      </div>
+
+      <!-- MESSAGE -->
+      <div class="form-group">
+        <textarea name="message" [(ngModel)]="form.message"
+                  placeholder="Describe your issue (optional)"></textarea>
+      </div>
+
+      <!-- BUTTON -->
+      <button type="submit" [disabled]="loading || bookingForm.invalid">
+        <span *ngIf="!loading">Confirm Booking</span>
+        <div class="loader" *ngIf="loading"></div>
+      </button>
+
+    </form>
+  </div>
+
+  <!-- SUCCESS POPUP -->
+  <div class="popup-overlay" *ngIf="showPopup">
+    <div class="popup-card">
+      <div class="icon">✔</div>
+      <h2>Booking Confirmed!</h2>
+      <p>We will contact you shortly.</p>
+      <button (click)="closePopup()">OK</button>
+    </div>
+  </div>
+
+</section>
