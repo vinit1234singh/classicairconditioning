@@ -1,0 +1,12 @@
+{
+  "routes": {
+    "/": {},
+    "/about": {},
+    "/ac-installation-hajipur": {},
+    "/ac-repair-hajipur": {},
+    "/ac-service-hajipur": {},
+    "/booking": {},
+    "/contact": {},
+    "/services": {}
+  }
+}
